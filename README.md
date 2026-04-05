@@ -4,6 +4,14 @@ A fully functional, professional e-commerce shopping cart application built with
 
 ## ✨ Features
 
+### 🔐 Login Page (login.html)
+- ✅ Professional login form with email and password
+- ✅ Form validation with error messages
+- ✅ Remember me checkbox
+- ✅ Forgot password link
+- ✅ Responsive design matching the main theme
+- ✅ Theme toggle support (light/dark mode)
+
 ### 🏠 Product Page (index.html)
 - ✅ Display products in a responsive grid
 - ✅ Product cards with images, names, descriptions, and ratings

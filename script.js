@@ -675,6 +675,60 @@ function setupTheme() {
     }
 }
 
+// ==================== Login Functionality ====================
+function setupLogin() {
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.querySelector(".login-btn");
+    console.log("setupLogin called, loginForm found:", loginForm);
+    console.log("loginBtn found:", loginBtn);
+    
+    if (loginForm) {
+        loginForm.addEventListener("submit", handleLogin);
+        
+        // Also add click listener to button as backup
+        if (loginBtn) {
+            loginBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                console.log("Button clicked directly");
+                handleLogin(e);
+            });
+        }
+    } else {
+        console.log("Login form not found!");
+    }
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    console.log("Form submitted");
+    
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const rememberMe = document.getElementById("rememberMe").checked;
+    
+    console.log("Email:", email, "Password:", password);
+    
+    // Basic validation
+    if (!email || !password) {
+        showToast("Please fill in all fields", "error");
+        return;
+    }
+    
+    // Simple email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showToast("Please enter a valid email address", "error");
+        return;
+    }
+    
+    // Here you would typically send the login request to your backend
+    // For demo purposes, we'll simulate a successful login
+    showToast("Login successful! Redirecting...", "success");
+    
+    // Redirect immediately to home page
+    window.location.href = "index.html";
+}
+
 // ==================== Initialize on Page Load ====================
 document.addEventListener("DOMContentLoaded", () => {
     // Setup theme 
@@ -695,4 +749,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setupCheckout();
         setupCoupon();
     }
+
+    // Login page initialization
+    setupLogin();
 });
